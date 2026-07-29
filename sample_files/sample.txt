@@ -1,0 +1,5 @@
+Halo ORION.
+
+Saya sedang belajar membuat AI Assistant.
+
+Sprint 10 berhasil.
