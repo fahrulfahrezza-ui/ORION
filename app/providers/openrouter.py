@@ -8,7 +8,11 @@ client = OpenAI(
 )
 
 
-def ask_ai(message: str):
+def ask_agent(message: str):
+    """
+    Digunakan oleh OrionAgent.
+    Output harus JSON.
+    """
 
     response = client.chat.completions.create(
         model=settings.MODEL,
@@ -21,6 +25,26 @@ def ask_ai(message: str):
             {
                 "role": "user",
                 "content": message
+            }
+        ]
+    )
+
+    return response.choices[0].message.content
+
+
+def ask_chat(prompt: str):
+    """
+    Digunakan oleh RAG Chat.
+    Output berupa jawaban biasa.
+    """
+
+    response = client.chat.completions.create(
+        model=settings.MODEL,
+        temperature=0.2,
+        messages=[
+            {
+                "role": "user",
+                "content": prompt
             }
         ]
     )

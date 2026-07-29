@@ -9,7 +9,7 @@ def add_document(
 ):
     embedding = create_embedding(text)
 
-    collection.add(
+    collection.upsert(
         ids=[document_id],
         documents=[text],
         embeddings=[embedding],

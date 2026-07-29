@@ -1,7 +1,9 @@
 from sentence_transformers import SentenceTransformer
+from app.core.config import settings
 
-# Model akan di-load sekali saja saat aplikasi berjalan
-_model = SentenceTransformer("all-MiniLM-L6-v2")
+_model = SentenceTransformer(
+    settings.EMBEDDING_MODEL
+)
 
 
 def get_model():
