@@ -27,6 +27,6 @@ from app.models.reminder import Reminder
 from app.models.note import Note
 from app.models.knowledge import Knowledge
 from app.models.file import File
+from app.models.telegram_user import TelegramUser
 
-# buat semua tabel
 Base.metadata.create_all(bind=engine)
