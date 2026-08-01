@@ -7,15 +7,9 @@ class ToolManager:
 
     @staticmethod
     def execute(agent_result):
-
         tool_name = agent_result["tool"]
         intent = agent_result["intent"]
         data = agent_result["data"]
-
-        tool = TOOLS.get(tool_name)
-
-        if tool is None:
-            return "Tool tidak ditemukan."
 
         # ==========================
         # CHAT
@@ -23,6 +17,10 @@ class ToolManager:
         if tool_name == "chat":
             return agent_result["response"]
 
+        tool = TOOLS.get(tool_name)
+
+        if tool is None:
+            return "Tool tidak ditemukan."
         # ==========================
         # MEMORY
         # ==========================

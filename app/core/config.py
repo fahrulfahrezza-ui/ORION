@@ -22,6 +22,13 @@ class Settings:
     )
 
     # =========================
+    # TELEGRAM
+    # =========================
+    TELEGRAM_BOT_TOKEN = os.getenv(
+        "TELEGRAM_BOT_TOKEN"
+    )
+
+    # =========================
     # EMBEDDING
     # =========================
     EMBEDDING_MODEL = os.getenv(
