@@ -9,22 +9,39 @@ async def message_handler(
     update: Update,
     context: ContextTypes.DEFAULT_TYPE,
 ):
+    # ==========================
+    # Data User Telegram
+    # ==========================
+    telegram_user = update.effective_user
 
-    user = update.effective_user
-
-    # Auto register user Telegram
-    TelegramUserService.register(
-        telegram_id=str(user.id),
-        username=user.username or "",
-        first_name=user.first_name or "",
-        last_name=user.last_name or "",
+    # ==========================
+    # Register / Ambil User
+    # ==========================
+    user = TelegramUserService.register(
+        telegram_id=str(telegram_user.id),
+        username=telegram_user.username or "",
+        first_name=telegram_user.first_name or "",
+        last_name=telegram_user.last_name or "",
     )
 
-    # Pesan dari user
+    # ==========================
+    # Pesan User
+    # ==========================
     message = update.message.text
 
-    # Proses AI
-    reply = process_message(message)
-
+    # ==========================
+    # Proses ORION
+    # ==========================
+    reply = process_message(
+           user=user,
+           message=message,
+    )
+    # ==========================
     # Balas ke Telegram
-    await update.message.reply_text(reply)
+    # ==========================
+    print("===== SEND TELEGRAM =====")
+    print(type(reply))
+    print(repr(reply))
+    print("=========================")
+
+    await update.message.reply_text(str(reply))

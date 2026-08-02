@@ -28,5 +28,6 @@ from app.models.note import Note
 from app.models.knowledge import Knowledge
 from app.models.file import File
 from app.models.telegram_user import TelegramUser
+from app.models.conversation import Conversation
 
 Base.metadata.create_all(bind=engine)

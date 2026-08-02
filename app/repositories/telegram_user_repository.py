@@ -5,6 +5,24 @@ from app.models.telegram_user import TelegramUser
 class TelegramUserRepository:
 
     @staticmethod
+    def get_by_id(user_id: int):
+
+        db = SessionLocal()
+
+        try:
+
+            return (
+                db.query(TelegramUser)
+                .filter(
+                    TelegramUser.id == user_id
+                )
+                .first()
+            )
+
+        finally:
+            db.close()
+
+    @staticmethod
     def get_by_telegram_id(telegram_id: str):
 
         db = SessionLocal()

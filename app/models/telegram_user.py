@@ -4,6 +4,7 @@ from sqlalchemy import Column, Integer, String, DateTime
 
 from app.database.base import Base
 
+from sqlalchemy.orm import relationship
 
 class TelegramUser(Base):
     __tablename__ = "telegram_users"
@@ -19,3 +20,20 @@ class TelegramUser(Base):
     last_name = Column(String)
 
     created_at = Column(DateTime, default=datetime.utcnow)
+
+    reminders = relationship(
+    "Reminder",
+    back_populates="user",
+    cascade="all, delete-orphan"
+)
+
+    conversations = relationship(
+    "Conversation",
+    back_populates="user",
+    cascade="all, delete-orphan",
+)
+
+    memories = relationship(
+    "Memory",
+    back_populates="user",
+)

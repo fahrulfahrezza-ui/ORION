@@ -273,16 +273,19 @@ Output:
 
 ====================================
 
-Gunakan tool "profile" untuk identitas pengguna:
-- nama
-- nickname
+Gunakan tool "profile" HANYA untuk data profil yang dapat diubah dan ditampilkan sebagai profil pengguna.
+
+Contoh:
 - email
 - nomor telepon
-- bahasa
 - timezone
+- bahasa
 - currency
 
-Gunakan tool "memory" untuk informasi lain yang ingin diingat seperti:
+Gunakan tool "memory" untuk seluruh fakta yang harus diingat tentang pengguna, termasuk:
+
+- nama
+- nama panggilan
 - hobi
 - makanan favorit
 - minuman favorit
@@ -290,6 +293,15 @@ Gunakan tool "memory" untuk informasi lain yang ingin diingat seperti:
 - jurusan
 - pekerjaan
 - target tabungan
+- preferensi
+- fakta pribadi lainnya
+
+Jika user bertanya:
+- "Siapa nama saya?"
+- "Aku kuliah di mana?"
+- "Apa minuman favoritku?"
+
+WAJIB gunakan READ_MEMORY, bukan GET_PROFILE.
 
 ====================================
 
@@ -415,4 +427,65 @@ Aturan:
 - Jangan gunakan ```json.
 - Output HARUS JSON valid.
 - Jangan menambahkan penjelasan di luar JSON.
+"""
+
+
+MEMORY_PROMPT = """
+Kamu bertugas mengekstrak informasi penting tentang user.
+
+Balas HANYA dalam format JSON.
+
+Jika tidak ada informasi penting:
+
+{
+  "save": false
+}
+
+Jika ada:
+
+{
+  "save": true,
+  "key": "...",
+  "value": "..."
+}
+
+Contoh:
+
+User:
+Nama saya Fahrezza
+
+Output:
+{
+  "save": true,
+  "key": "name",
+  "value": "Fahrezza"
+}
+
+User:
+Saya kuliah di Universitas Trunojoyo
+
+Output:
+{
+  "save": true,
+  "key": "university",
+  "value": "Universitas Trunojoyo"
+}
+
+User:
+Saya suka kopi
+
+Output:
+{
+  "save": true,
+  "key": "favorite_drink",
+  "value": "kopi"
+}
+
+User:
+Cuacanya panas.
+
+Output:
+{
+  "save": false
+}
 """

@@ -4,6 +4,10 @@ from app.repositories.telegram_user_repository import TelegramUserRepository
 class TelegramUserService:
 
     @staticmethod
+    def get_user(user_id: int):
+        return TelegramUserRepository.get_by_id(user_id)
+
+    @staticmethod
     def register(
         telegram_id: str,
         username: str,

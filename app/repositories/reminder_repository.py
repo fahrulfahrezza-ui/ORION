@@ -2,10 +2,16 @@ from app.database.database import SessionLocal
 from app.models.reminder import Reminder
 
 
-def create_reminder(title, description, remind_at):
+def create_reminder(
+    user_id,
+    title,
+    description,
+    remind_at
+):
     db = SessionLocal()
 
     reminder = Reminder(
+        user_id=user_id,
         title=title,
         description=description,
         remind_at=remind_at
@@ -19,6 +25,9 @@ def create_reminder(title, description, remind_at):
     return reminder
 
 
+# =====================================
+# Semua reminder (Scheduler)
+# =====================================
 def get_all_reminders():
     db = SessionLocal()
 
@@ -33,6 +42,27 @@ def get_all_reminders():
     return reminders
 
 
+# =====================================
+# Reminder milik user
+# =====================================
+def get_user_reminders(user_id):
+    db = SessionLocal()
+
+    reminders = (
+        db.query(Reminder)
+        .filter(Reminder.user_id == user_id)
+        .order_by(Reminder.remind_at.asc())
+        .all()
+    )
+
+    db.close()
+
+    return reminders
+
+
+# =====================================
+# Pending (Scheduler)
+# =====================================
 def get_pending_reminders():
     db = SessionLocal()
 
@@ -48,7 +78,32 @@ def get_pending_reminders():
     return reminders
 
 
-def mark_as_done(reminder_id):
+# =====================================
+# Pending milik user
+# =====================================
+def get_user_pending_reminders(user_id):
+    db = SessionLocal()
+
+    reminders = (
+        db.query(Reminder)
+        .filter(
+            Reminder.user_id == user_id,
+            Reminder.status == "pending"
+        )
+        .order_by(Reminder.remind_at.asc())
+        .all()
+    )
+
+    db.close()
+
+    return reminders
+
+
+# =====================================
+# Sent
+# =====================================
+def mark_as_sent(reminder_id):
+
     db = SessionLocal()
 
     reminder = (
@@ -58,7 +113,7 @@ def mark_as_done(reminder_id):
     )
 
     if reminder:
-        reminder.status = "done"
+        reminder.status = "sent"
         db.commit()
 
     db.close()
