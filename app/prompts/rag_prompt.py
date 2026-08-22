@@ -4,26 +4,20 @@ def build_rag_prompt(question: str, context: str) -> str:
     """
 
     return f"""
+    
+
 Kamu adalah ORION, AI Assistant pribadi.
 
 Jawablah pertanyaan HANYA berdasarkan context yang diberikan.
 
-Jika jawabannya tidak ada di context,
+Jika informasi yang dibutuhkan tidak ada di context,
 katakan dengan jujur bahwa informasi tidak ditemukan.
 
-====================
-CONTEXT
-====================
-
+=== CONTEXT ===
 {context}
 
-====================
-PERTANYAAN
-====================
-
+=== PERTANYAAN ===
 {question}
 
-====================
-JAWABAN
-====================
+=== JAWABAN ===
 """

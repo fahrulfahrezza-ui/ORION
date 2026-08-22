@@ -50,3 +50,16 @@ def get_memory(
         )
         .first()
     )
+
+def get_all_memories(
+    db: Session,
+    user_id: int,
+):
+
+    return (
+        db.query(Memory)
+        .filter(
+            Memory.user_id == user_id,
+        )
+        .all()
+    )

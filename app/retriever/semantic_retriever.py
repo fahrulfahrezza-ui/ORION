@@ -1,20 +1,25 @@
-from app.embeddings.embedding_service import create_embedding
-from app.vectorstore.chroma_client import collection
+from app.services.vector_service import VectorService
 
 
 def search(
     question: str,
+    user_id: int,
     top_k: int = 5,
 ):
     """
-    Semantic Search menggunakan embedding.
+    Semantic Search menggunakan vectorstore Knowledge ORION.
+
+    Retriever menggunakan VectorService yang sama
+    dengan pipeline ADD_KNOWLEDGE agar data yang
+    disimpan dan data yang dicari berada pada
+    collection Chroma yang sama.
+
+    Search dibatasi berdasarkan user_id agar
+    knowledge antar user tidak tercampur.
     """
 
-    query_embedding = create_embedding(question)
-
-    results = collection.query(
-        query_embeddings=[query_embedding],
+    return VectorService.search(
+        query=question,
+        user_id=user_id,
         n_results=top_k,
     )
-
-    return results

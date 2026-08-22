@@ -2,11 +2,16 @@ from app.database.database import SessionLocal
 from app.models.file import File
 
 
-def create_file(filename, filepath, filetype):
-
+def create_file(
+    user_id: int,
+    filename: str,
+    filepath: str,
+    filetype: str
+):
     db = SessionLocal()
 
     item = File(
+        user_id=user_id,
         filename=filename,
         filepath=filepath,
         filetype=filetype
@@ -20,12 +25,12 @@ def create_file(filename, filepath, filetype):
     return item
 
 
-def get_all_files():
-
+def get_all_files(user_id: int):
     db = SessionLocal()
 
     items = (
         db.query(File)
+        .filter(File.user_id == user_id)
         .order_by(File.created_at.desc())
         .all()
     )
@@ -35,13 +40,18 @@ def get_all_files():
     return items
 
 
-def delete_file(file_id):
-
+def delete_file(
+    user_id: int,
+    file_id: int
+):
     db = SessionLocal()
 
     item = (
         db.query(File)
-        .filter(File.id == file_id)
+        .filter(
+            File.id == file_id,
+            File.user_id == user_id
+        )
         .first()
     )
 

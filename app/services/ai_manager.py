@@ -1,5 +1,4 @@
-from app.providers.openrouter import ask_ai
-
+from app.rag.rag_engine import ask
 
 def ask_orion(message: str):
-    return ask_ai(message)
+    return ask(message)

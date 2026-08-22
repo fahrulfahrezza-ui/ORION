@@ -1,10 +1,11 @@
-from app.tools.registry import TOOLS
+﻿from app.tools.registry import TOOLS
 
 
 class ProfileExecutor:
 
     @staticmethod
     def execute(
+        user,
         intent,
         data,
         agent_result,
@@ -17,7 +18,9 @@ class ProfileExecutor:
         # ==========================
         if intent == "GET_PROFILE":
 
-            profile = tool.get_profile()
+            profile = tool.get_profile(
+                user_id=user.id
+            )
 
             if profile is None:
                 return "Profile belum dibuat."
@@ -43,11 +46,24 @@ class ProfileExecutor:
             return "\n".join(text)
 
         # ==========================
+        # CREATE PROFILE
+        # ==========================
+        elif intent == "CREATE_PROFILE":
+
+            result = tool.create_profile(
+                user_id=user.id,
+                **data
+            )
+
+            return result["message"]
+
+        # ==========================
         # UPDATE PROFILE
         # ==========================
         elif intent == "UPDATE_PROFILE":
 
             result = tool.update_profile(
+                user_id=user.id,
                 **data
             )
 

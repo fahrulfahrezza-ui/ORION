@@ -1,4 +1,4 @@
-from app.services.note_service import (
+﻿from app.services.note_service import (
     add_note,
     get_all_notes,
     remove_note
@@ -7,9 +7,15 @@ from app.services.note_service import (
 
 class NoteTool:
 
-    def add_note(self, title, content):
+    def add_note(
+        self,
+        user_id,
+        title,
+        content
+    ):
 
         note = add_note(
+            user_id=user_id,
             title=title,
             content=content
         )
@@ -20,13 +26,22 @@ class NoteTool:
             "note": note
         }
 
-    def get_notes(self):
+    def get_notes(self, user_id):
 
-        return get_all_notes()
+        return get_all_notes(
+            user_id=user_id
+        )
 
-    def delete_note(self, note_id):
+    def delete_note(
+        self,
+        user_id,
+        note_id
+    ):
 
-        success = remove_note(note_id)
+        success = remove_note(
+            user_id=user_id,
+            note_id=note_id
+        )
 
         if success:
             return {

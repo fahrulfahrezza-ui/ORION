@@ -1,4 +1,4 @@
-from app.services.finance_service import (
+﻿from app.services.finance_service import (
     add_transaction,
     get_all_transactions
 )
@@ -6,8 +6,16 @@ from app.services.finance_service import (
 
 class FinanceTool:
 
-    def add_expense(self, amount, category, description=""):
+    def add_expense(
+        self,
+        user_id,
+        amount,
+        category,
+        description=""
+    ):
+
         transaction = add_transaction(
+            user_id=user_id,
             transaction_type="expense",
             amount=amount,
             category=category,
@@ -20,8 +28,17 @@ class FinanceTool:
             "transaction_id": transaction.id
         }
 
-    def add_income(self, amount, category, description=""):
+
+    def add_income(
+        self,
+        user_id,
+        amount,
+        category,
+        description=""
+    ):
+
         transaction = add_transaction(
+            user_id=user_id,
             transaction_type="income",
             amount=amount,
             category=category,
@@ -34,5 +51,7 @@ class FinanceTool:
             "transaction_id": transaction.id
         }
 
-    def get_transactions(self):
-        return get_all_transactions()
+
+    def get_transactions(self, user_id):
+
+        return get_all_transactions(user_id)

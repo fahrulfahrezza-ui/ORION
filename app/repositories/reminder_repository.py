@@ -10,19 +10,22 @@ def create_reminder(
 ):
     db = SessionLocal()
 
-    reminder = Reminder(
-        user_id=user_id,
-        title=title,
-        description=description,
-        remind_at=remind_at
-    )
+    try:
+        reminder = Reminder(
+            user_id=user_id,
+            title=title,
+            description=description,
+            remind_at=remind_at
+        )
 
-    db.add(reminder)
-    db.commit()
-    db.refresh(reminder)
-    db.close()
+        db.add(reminder)
+        db.commit()
+        db.refresh(reminder)
 
-    return reminder
+        return reminder
+
+    finally:
+        db.close()
 
 
 # =====================================
@@ -31,15 +34,15 @@ def create_reminder(
 def get_all_reminders():
     db = SessionLocal()
 
-    reminders = (
-        db.query(Reminder)
-        .order_by(Reminder.remind_at.asc())
-        .all()
-    )
+    try:
+        return (
+            db.query(Reminder)
+            .order_by(Reminder.remind_at.asc())
+            .all()
+        )
 
-    db.close()
-
-    return reminders
+    finally:
+        db.close()
 
 
 # =====================================
@@ -48,16 +51,16 @@ def get_all_reminders():
 def get_user_reminders(user_id):
     db = SessionLocal()
 
-    reminders = (
-        db.query(Reminder)
-        .filter(Reminder.user_id == user_id)
-        .order_by(Reminder.remind_at.asc())
-        .all()
-    )
+    try:
+        return (
+            db.query(Reminder)
+            .filter(Reminder.user_id == user_id)
+            .order_by(Reminder.remind_at.asc())
+            .all()
+        )
 
-    db.close()
-
-    return reminders
+    finally:
+        db.close()
 
 
 # =====================================
@@ -66,16 +69,16 @@ def get_user_reminders(user_id):
 def get_pending_reminders():
     db = SessionLocal()
 
-    reminders = (
-        db.query(Reminder)
-        .filter(Reminder.status == "pending")
-        .order_by(Reminder.remind_at.asc())
-        .all()
-    )
+    try:
+        return (
+            db.query(Reminder)
+            .filter(Reminder.status == "pending")
+            .order_by(Reminder.remind_at.asc())
+            .all()
+        )
 
-    db.close()
-
-    return reminders
+    finally:
+        db.close()
 
 
 # =====================================
@@ -84,19 +87,19 @@ def get_pending_reminders():
 def get_user_pending_reminders(user_id):
     db = SessionLocal()
 
-    reminders = (
-        db.query(Reminder)
-        .filter(
-            Reminder.user_id == user_id,
-            Reminder.status == "pending"
+    try:
+        return (
+            db.query(Reminder)
+            .filter(
+                Reminder.user_id == user_id,
+                Reminder.status == "pending"
+            )
+            .order_by(Reminder.remind_at.asc())
+            .all()
         )
-        .order_by(Reminder.remind_at.asc())
-        .all()
-    )
 
-    db.close()
-
-    return reminders
+    finally:
+        db.close()
 
 
 # =====================================
@@ -106,16 +109,22 @@ def mark_as_sent(reminder_id):
 
     db = SessionLocal()
 
-    reminder = (
-        db.query(Reminder)
-        .filter(Reminder.id == reminder_id)
-        .first()
-    )
+    try:
+        reminder = (
+            db.query(Reminder)
+            .filter(Reminder.id == reminder_id)
+            .first()
+        )
 
-    if reminder:
-        reminder.status = "sent"
-        db.commit()
+        if reminder:
+            reminder.status = "sent"
+            db.commit()
+            db.refresh(reminder)
 
-    db.close()
+        db.expunge(reminder) if reminder else None
+        db.close()
 
-    return reminder
+        return reminder
+    
+    finally:
+        db.close()

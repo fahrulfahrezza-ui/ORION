@@ -1,10 +1,11 @@
-from app.tools.registry import TOOLS
+﻿from app.tools.registry import TOOLS
 
 
 class FinanceExecutor:
 
     @staticmethod
     def execute(
+        user,
         intent,
         data,
         agent_result,
@@ -18,12 +19,14 @@ class FinanceExecutor:
         if intent == "ADD_EXPENSE":
 
             result = tool.add_expense(
+                user_id=user.id,
                 amount=data["amount"],
                 category=data["category"],
-                description=data["description"]
+                description=data.get("description", "")
             )
 
             return result["message"]
+
 
         # ==========================
         # ADD INCOME
@@ -31,19 +34,23 @@ class FinanceExecutor:
         elif intent == "ADD_INCOME":
 
             result = tool.add_income(
+                user_id=user.id,
                 amount=data["amount"],
                 category=data["category"],
-                description=data["description"]
+                description=data.get("description", "")
             )
 
             return result["message"]
+
 
         # ==========================
         # GET TRANSACTIONS
         # ==========================
         elif intent == "GET_TRANSACTIONS":
 
-            transactions = tool.get_transactions()
+            transactions = tool.get_transactions(
+                user_id=user.id
+            )
 
             if not transactions:
                 return "Belum ada transaksi."
@@ -53,9 +60,13 @@ class FinanceExecutor:
             for item in transactions:
 
                 text.append(
-                    f"{item.type.upper()} | Rp{item.amount:,.0f} | {item.category} | {item.description}"
+                    f"{item.type.upper()} | "
+                    f"Rp{item.amount:,.0f} | "
+                    f"{item.category} | "
+                    f"{item.description or ''}"
                 )
 
             return "\n".join(text)
+
 
         return agent_result["response"]

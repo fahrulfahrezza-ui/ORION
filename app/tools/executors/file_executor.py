@@ -5,6 +5,7 @@ class FileExecutor:
 
     @staticmethod
     def execute(
+        user,
         intent,
         data,
         agent_result,
@@ -18,6 +19,7 @@ class FileExecutor:
         if intent == "ADD_FILE":
 
             result = tool.add_file(
+                user_id=user.id,
                 filename=data["filename"],
                 filepath=data["filepath"],
                 filetype=data["filetype"]
@@ -30,7 +32,9 @@ class FileExecutor:
         # ==========================
         elif intent == "GET_FILES":
 
-            files = tool.get_files()
+            files = tool.get_files(
+                user_id=user.id
+            )
 
             if not files:
                 return "Belum ada file."
@@ -51,6 +55,7 @@ class FileExecutor:
         elif intent == "DELETE_FILE":
 
             result = tool.delete_file(
+                user_id=user.id,
                 file_id=data["file_id"]
             )
 

@@ -7,6 +7,7 @@ class ScheduleExecutor:
 
     @staticmethod
     def execute(
+        user,
         intent,
         data,
         agent_result,
@@ -20,11 +21,12 @@ class ScheduleExecutor:
         if intent == "ADD_SCHEDULE":
 
             result = tool.add_schedule(
+                user_id=user.id,
                 title=data["title"],
                 description=data.get("description", ""),
                 event_time=datetime.fromisoformat(
                     data["event_time"]
-                )
+                ),
             )
 
             return result["message"]
@@ -34,7 +36,9 @@ class ScheduleExecutor:
         # ==========================
         elif intent == "GET_SCHEDULE":
 
-            schedules = tool.get_schedules()
+            schedules = tool.get_schedules(
+                user_id=user.id
+            )
 
             if not schedules:
                 return "Belum ada jadwal."

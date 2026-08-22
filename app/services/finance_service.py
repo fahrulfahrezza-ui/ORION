@@ -1,8 +1,9 @@
-from app.database.database import SessionLocal
+﻿from app.database.database import SessionLocal
 from app.models.finance import Finance
 
 
 def add_transaction(
+    user_id,
     transaction_type: str,
     amount: float,
     category: str,
@@ -12,6 +13,7 @@ def add_transaction(
 
     try:
         transaction = Finance(
+            user_id=user_id,
             type=transaction_type,
             amount=amount,
             category=category,
@@ -28,11 +30,16 @@ def add_transaction(
         db.close()
 
 
-def get_all_transactions():
+def get_all_transactions(user_id):
     db = SessionLocal()
 
     try:
-        return db.query(Finance).order_by(Finance.created_at.desc()).all()
+        return (
+            db.query(Finance)
+            .filter(Finance.user_id == user_id)
+            .order_by(Finance.created_at.desc())
+            .all()
+        )
 
     finally:
-        db.close()  
+        db.close()

@@ -1,11 +1,16 @@
-from app.database.database import SessionLocal
+﻿from app.database.database import SessionLocal
 from app.models.note import Note
 
 
-def create_note(title: str, content: str):
+def create_note(
+    user_id: int,
+    title: str,
+    content: str
+):
     db = SessionLocal()
 
     note = Note(
+        user_id=user_id,
         title=title,
         content=content
     )
@@ -18,11 +23,12 @@ def create_note(title: str, content: str):
     return note
 
 
-def get_notes():
+def get_notes(user_id: int):
     db = SessionLocal()
 
     notes = (
         db.query(Note)
+        .filter(Note.user_id == user_id)
         .order_by(Note.created_at.desc())
         .all()
     )
@@ -32,12 +38,18 @@ def get_notes():
     return notes
 
 
-def get_note_by_id(note_id: int):
+def get_note_by_id(
+    user_id: int,
+    note_id: int
+):
     db = SessionLocal()
 
     note = (
         db.query(Note)
-        .filter(Note.id == note_id)
+        .filter(
+            Note.id == note_id,
+            Note.user_id == user_id
+        )
         .first()
     )
 
@@ -46,12 +58,18 @@ def get_note_by_id(note_id: int):
     return note
 
 
-def delete_note(note_id: int):
+def delete_note(
+    user_id: int,
+    note_id: int
+):
     db = SessionLocal()
 
     note = (
         db.query(Note)
-        .filter(Note.id == note_id)
+        .filter(
+            Note.id == note_id,
+            Note.user_id == user_id
+        )
         .first()
     )
 

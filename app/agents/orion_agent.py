@@ -1,9 +1,9 @@
-from app.providers.openrouter import ask_agent
+﻿from app.providers.openrouter import ask_agent
 from app.ai.parser import parse_ai
 from app.ai.prompts import SYSTEM_PROMPT
 
-from app.services.conversation_service import (
-    ConversationService,
+from app.services.memory_service import (
+    get_all_memories,
 )
 
 
@@ -15,27 +15,49 @@ class OrionAgent:
         message: str,
     ):
 
-        history = ConversationService.get_history(
+        memories = get_all_memories(
             user_id=user.id,
-            limit=10,
         )
+
+        memory_text = ""
+
+        if memories:
+
+            memory_text = "\n\nUser Memory:\n"
+
+            for item in memories:
+
+                memory_text += (
+                    f"- {item.key}: {item.value}\n"
+                )
 
         messages = [
             {
                 "role": "system",
-                "content": SYSTEM_PROMPT,
-            }
+                "content": SYSTEM_PROMPT + memory_text,
+            },
+            {
+                "role": "user",
+                "content": message,
+            },
         ]
 
-        for item in history:
+        try:
 
-            messages.append(
-                {
-                    "role": item.role,
-                    "content": item.message,
-                }
-            )
+            response = ask_agent(messages)
 
-        response = ask_agent(messages)
+            return parse_ai(response)
 
-        return parse_ai(response)
+        except Exception as e:
+
+            print("===== AGENT ERROR =====")
+            print(type(e).__name__)
+            print(str(e))
+            print("=======================")
+
+            return {
+                "intent": "CHAT",
+                "tool": "chat",
+                "response": "Maaf, layanan AI sedang terkena batas penggunaan. Silakan coba lagi nanti.",
+                "data": {},
+            }

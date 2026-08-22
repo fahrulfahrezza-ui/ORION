@@ -1,15 +1,16 @@
-from app.repositories.profile_repository import (
+﻿from app.repositories.profile_repository import (
     get_profile,
     create_profile,
     update_profile
 )
 
 
-def get_user_profile():
-    return get_profile()
+def get_user_profile(user_id):
+    return get_profile(user_id)
 
 
 def create_user_profile(
+    user_id,
     name=None,
     nickname=None,
     email=None,
@@ -19,6 +20,7 @@ def create_user_profile(
     currency="IDR"
 ):
     return create_profile(
+        user_id=user_id,
         name=name,
         nickname=nickname,
         email=email,
@@ -29,5 +31,11 @@ def create_user_profile(
     )
 
 
-def update_user_profile(**kwargs):
-    return update_profile(**kwargs)
+def update_user_profile(
+    user_id,
+    **kwargs
+):
+    return update_profile(
+        user_id=user_id,
+        **kwargs
+    )

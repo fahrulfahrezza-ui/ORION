@@ -3,14 +3,20 @@ from app.retriever.semantic_retriever import search
 
 def build_context(
     question: str,
+    user_id: int,
     top_k: int = 5
 ) -> str:
     """
     Mengambil dokumen paling relevan
-    lalu menggabungkannya menjadi context.
+    berdasarkan user_id lalu menggabungkannya
+    menjadi context.
     """
 
-    results = search(question, top_k)
+    results = search(
+        question=question,
+        user_id=user_id,
+        top_k=top_k
+    )
 
     documents = results.get("documents", [])
 

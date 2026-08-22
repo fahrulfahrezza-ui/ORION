@@ -1,4 +1,4 @@
-from app.services.profile_service import (
+﻿from app.services.profile_service import (
     get_user_profile,
     create_user_profile,
     update_user_profile
@@ -7,11 +7,13 @@ from app.services.profile_service import (
 
 class ProfileTool:
 
-    def get_profile(self):
-        return get_user_profile()
+    def get_profile(self, user_id):
+        return get_user_profile(user_id)
+
 
     def create_profile(
         self,
+        user_id,
         name=None,
         nickname=None,
         email=None,
@@ -22,6 +24,7 @@ class ProfileTool:
     ):
 
         profile = create_user_profile(
+            user_id=user_id,
             name=name,
             nickname=nickname,
             email=email,
@@ -37,9 +40,17 @@ class ProfileTool:
             "profile": profile
         }
 
-    def update_profile(self, **kwargs):
 
-        profile = update_user_profile(**kwargs)
+    def update_profile(
+        self,
+        user_id,
+        **kwargs
+    ):
+
+        profile = update_user_profile(
+            user_id=user_id,
+            **kwargs
+        )
 
         return {
             "success": True,

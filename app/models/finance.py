@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Float, DateTime
+﻿from sqlalchemy import Column, Integer, String, Float, DateTime
 from datetime import datetime
 
 from app.database.base import Base
@@ -8,6 +8,8 @@ class Finance(Base):
     __tablename__ = "finances"
 
     id = Column(Integer, primary_key=True, index=True)
+
+    user_id = Column(Integer, nullable=True, index=True)
 
     # expense / income
     type = Column(String, nullable=False)

@@ -1,10 +1,11 @@
-from app.tools.registry import TOOLS
+﻿from app.tools.registry import TOOLS
 
 
 class NoteExecutor:
 
     @staticmethod
     def execute(
+        user,
         intent,
         data,
         agent_result,
@@ -18,6 +19,7 @@ class NoteExecutor:
         if intent == "ADD_NOTE":
 
             result = tool.add_note(
+                user_id=user.id,
                 title=data["title"],
                 content=data["content"]
             )
@@ -29,7 +31,9 @@ class NoteExecutor:
         # ==========================
         elif intent == "GET_NOTES":
 
-            notes = tool.get_notes()
+            notes = tool.get_notes(
+                user_id=user.id
+            )
 
             if not notes:
                 return "Belum ada catatan."
@@ -50,6 +54,7 @@ class NoteExecutor:
         elif intent == "DELETE_NOTE":
 
             result = tool.delete_note(
+                user_id=user.id,
                 note_id=data["note_id"]
             )
 

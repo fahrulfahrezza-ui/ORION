@@ -1,4 +1,4 @@
-from app.tools.registry import TOOLS
+﻿from app.tools.registry import TOOLS
 
 from app.tools.executors.chat_executor import ChatExecutor
 from app.tools.executors.memory_executor import MemoryExecutor
@@ -24,7 +24,10 @@ class ToolManager:
         data = agent_result["data"]
 
         if tool_name == "chat":
-            return ChatExecutor.execute(agent_result)
+            return ChatExecutor.execute(
+                message=agent_result.get("_message", ""),
+                agent_result=agent_result,
+            )
 
         tool = TOOLS.get(tool_name)
 
@@ -41,6 +44,7 @@ class ToolManager:
 
         if tool_name == "finance":
             return FinanceExecutor.execute(
+                user=user,
                 intent=intent,
                 data=data,
                 agent_result=agent_result,
@@ -48,6 +52,7 @@ class ToolManager:
 
         if tool_name == "schedule":
             return ScheduleExecutor.execute(
+                user=user,
                 intent=intent,
                 data=data,
                 agent_result=agent_result,
@@ -64,6 +69,7 @@ class ToolManager:
 
         if tool_name == "profile":
             return ProfileExecutor.execute(
+                user=user,
                 intent=intent,
                 data=data,
                 agent_result=agent_result,
@@ -71,6 +77,7 @@ class ToolManager:
 
         if tool_name == "note":
             return NoteExecutor.execute(
+                user=user,
                 intent=intent,
                 data=data,
                 agent_result=agent_result,
@@ -78,6 +85,7 @@ class ToolManager:
 
         if tool_name == "knowledge":
             return KnowledgeExecutor.execute(
+                user=user,
                 intent=intent,
                 data=data,
                 agent_result=agent_result,
@@ -85,6 +93,7 @@ class ToolManager:
 
         if tool_name == "file":
             return FileExecutor.execute(
+                user=user,
                 intent=intent,
                 data=data,
                 agent_result=agent_result,

@@ -1,4 +1,4 @@
-from app.services.knowledge_service import (
+﻿from app.services.knowledge_service import (
     add_knowledge,
     get_knowledge,
     find_knowledge,
@@ -8,9 +8,16 @@ from app.services.knowledge_service import (
 
 class KnowledgeTool:
 
-    def add_knowledge(self, title, content, source="manual"):
+    def add_knowledge(
+        self,
+        user_id,
+        title,
+        content,
+        source="manual"
+    ):
 
         item = add_knowledge(
+            user_id=user_id,
             title=title,
             content=content,
             source=source
@@ -22,15 +29,33 @@ class KnowledgeTool:
             "knowledge": item
         }
 
-    def get_knowledge(self):
-        return get_knowledge()
+    def get_knowledge(self, user_id):
 
-    def search_knowledge(self, keyword):
-        return find_knowledge(keyword)
+        return get_knowledge(
+            user_id=user_id
+        )
 
-    def delete_knowledge(self, knowledge_id):
+    def search_knowledge(
+        self,
+        user_id,
+        keyword
+    ):
 
-        success = remove_knowledge(knowledge_id)
+        return find_knowledge(
+            user_id=user_id,
+            keyword=keyword
+        )
+
+    def delete_knowledge(
+        self,
+        user_id,
+        knowledge_id
+    ):
+
+        success = remove_knowledge(
+            user_id=user_id,
+            knowledge_id=knowledge_id
+        )
 
         if success:
             return {

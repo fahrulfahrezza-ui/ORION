@@ -1,12 +1,18 @@
-from app.database.database import SessionLocal
+﻿from app.database.database import SessionLocal
 from app.models.knowledge import Knowledge
 
 
-def create_knowledge(title, content, source="manual"):
+def create_knowledge(
+    user_id: int,
+    title: str,
+    content: str,
+    source="manual"
+):
 
     db = SessionLocal()
 
     item = Knowledge(
+        user_id=user_id,
         title=title,
         content=content,
         source=source
@@ -20,12 +26,13 @@ def create_knowledge(title, content, source="manual"):
     return item
 
 
-def get_all_knowledge():
+def get_all_knowledge(user_id: int):
 
     db = SessionLocal()
 
     items = (
         db.query(Knowledge)
+        .filter(Knowledge.user_id == user_id)
         .order_by(Knowledge.created_at.desc())
         .all()
     )
@@ -35,13 +42,17 @@ def get_all_knowledge():
     return items
 
 
-def search_knowledge(keyword):
+def search_knowledge(
+    user_id: int,
+    keyword: str
+):
 
     db = SessionLocal()
 
     items = (
         db.query(Knowledge)
         .filter(
+            Knowledge.user_id == user_id,
             Knowledge.title.contains(keyword) |
             Knowledge.content.contains(keyword)
         )
@@ -53,13 +64,19 @@ def search_knowledge(keyword):
     return items
 
 
-def delete_knowledge(knowledge_id):
+def delete_knowledge(
+    user_id: int,
+    knowledge_id: int
+):
 
     db = SessionLocal()
 
     item = (
         db.query(Knowledge)
-        .filter(Knowledge.id == knowledge_id)
+        .filter(
+            Knowledge.id == knowledge_id,
+            Knowledge.user_id == user_id
+        )
         .first()
     )
 

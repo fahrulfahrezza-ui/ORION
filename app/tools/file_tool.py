@@ -7,9 +7,15 @@ from app.services.file_service import (
 
 class FileTool:
 
-    def add_file(self, filename, filepath, filetype):
-
+    def add_file(
+        self,
+        user_id,
+        filename,
+        filepath,
+        filetype
+    ):
         item = add_file(
+            user_id=user_id,
             filename=filename,
             filepath=filepath,
             filetype=filetype
@@ -21,12 +27,22 @@ class FileTool:
             "file": item
         }
 
-    def get_files(self):
-        return get_files()
+    def get_files(self, user_id):
 
-    def delete_file(self, file_id):
+        return get_files(
+            user_id=user_id
+        )
 
-        success = remove_file(file_id)
+    def delete_file(
+        self,
+        user_id,
+        file_id
+    ):
+
+        success = remove_file(
+            user_id=user_id,
+            file_id=file_id
+        )
 
         if success:
             return {

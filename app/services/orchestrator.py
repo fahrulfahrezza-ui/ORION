@@ -54,6 +54,8 @@ def process_message(
     # ==========================
     # Execute Tool
     # ==========================
+    agent["_message"] = message
+
     reply = ToolManager.execute(
         user=user,
         agent_result=agent,

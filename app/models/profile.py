@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, DateTime
+﻿from sqlalchemy import Column, Integer, String, DateTime
 from datetime import datetime
 
 from app.database.base import Base
@@ -8,6 +8,8 @@ class Profile(Base):
     __tablename__ = "profiles"
 
     id = Column(Integer, primary_key=True, index=True)
+
+    user_id = Column(Integer, nullable=True, index=True)
 
     name = Column(String, nullable=True)
 

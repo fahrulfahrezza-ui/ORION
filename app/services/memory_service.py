@@ -51,3 +51,24 @@ def recall(
     finally:
 
         db.close()
+
+def get_all_memories(
+    user_id: int,
+):
+
+    db = SessionLocal()
+
+    try:
+
+        from app.repositories.memory_repository import (
+            get_all_memories,
+        )
+
+        return get_all_memories(
+            db=db,
+            user_id=user_id,
+        )
+
+    finally:
+
+        db.close()

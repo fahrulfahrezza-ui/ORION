@@ -3,13 +3,12 @@ import asyncio
 import time
 
 from app.repositories.reminder_repository import (
-    get_pending_reminders,
-    mark_as_sent,
+get_pending_reminders,
+mark_as_sent,
 )
 
 from app.services.telegram_user_service import TelegramUserService
 from app.services.telegram_sender import TelegramSender
-
 
 def run_scheduler():
 
@@ -25,9 +24,6 @@ def run_scheduler():
 
             if reminder.remind_at <= now:
 
-                # ==========================
-                # Ambil pemilik reminder
-                # ==========================
                 user = TelegramUserService.get_user(
                     reminder.user_id
                 )
@@ -35,24 +31,17 @@ def run_scheduler():
                 if user is None:
                     continue
 
-                # ==========================
-                # Isi pesan
-                # ==========================
                 message = (
-                    "🔔 ORION Reminder\n\n"
-                    f"📌 {reminder.title}\n"
+                    "ORION Reminder\n\n"
+                    f"Reminder: {reminder.title}\n"
+                    f"Waktu: {reminder.remind_at.strftime('%d-%m-%Y %H:%M')}"
                 )
 
                 if reminder.description:
-                    message += f"📝 {reminder.description}\n"
+                    message += (
+                        f"\nKeterangan: {reminder.description}"
+                    )
 
-                message += (
-                    f"\n⏰ {reminder.remind_at.strftime('%d-%m-%Y %H:%M')}"
-                )
-
-                # ==========================
-                # Kirim ke Telegram
-                # ==========================
                 print("=== DEBUG ===")
                 print("User ID     :", user.id)
                 print("Telegram ID :", user.telegram_id)
@@ -60,6 +49,7 @@ def run_scheduler():
                 print("Title       :", reminder.title)
 
                 try:
+
                     asyncio.run(
                         TelegramSender.send_message(
                             chat_id=user.telegram_id,
@@ -75,11 +65,13 @@ def run_scheduler():
 
                     print("=" * 40)
                     print("REMINDER SENT")
-                    print(user.telegram_id)
-                    print(reminder.title)
+                    print("Telegram ID:", user.telegram_id)
+                    print("Title      :", reminder.title)
                     print("=" * 40)
 
                 except Exception:
+
                     import traceback
                     traceback.print_exc()
+
         time.sleep(30)

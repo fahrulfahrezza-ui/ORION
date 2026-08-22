@@ -1,6 +1,11 @@
+from app.rag.rag_engine import ask
+
+
 class ChatExecutor:
 
     @staticmethod
-    def execute(agent_result):
-
-        return agent_result["response"]
+    def execute(
+        message,
+        agent_result,
+    ):
+        return ask(message)
